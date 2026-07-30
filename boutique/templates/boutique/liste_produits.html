@@ -1,0 +1,54 @@
+{% extends 'boutique/base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="mb-0">Nos produits</h1>
+</div>
+
+<!-- Filtres par catégorie -->
+<div class="mb-4 d-flex gap-2 flex-wrap">
+    <a href="{% url 'liste' %}" class="btn {% if not cat_id %}btn-dark{% else %}btn-outline-dark{% endif %}">
+        Tous les produits
+    </a>
+    {% for cat in categories %}
+        <a href="{% url 'liste' %}?categorie={{ cat.id }}" 
+           class="btn {% if cat_id == cat.id|stringformat:'s' %}btn-dark{% else %}btn-outline-dark{% endif %}">
+            {{ cat.nom }}
+        </a>
+    {% endfor %}
+</div>
+
+{% if produits %}
+<div class="row g-4">
+    {% for produit in produits %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm">
+            {% if produit.image %}
+                <img src="{{ produit.image.url }}" class="card-img-top" alt="{{ produit.nom }}" style="height: 250px; object-fit: contain;">
+            {% else %}
+                <div class="bg-light d-flex align-items-center justify-content-center" style="height: 180px;">
+                    <span class="text-muted small">Sans image</span>
+                </div>
+            {% endif %}
+            
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">{{ produit.nom }}</h5>
+                <p class="card-text text-primary fw-bold mb-1">{{ produit.prix }} €</p>
+                <p class="card-text text-muted small flex-grow-1">
+                    {{ produit.description|truncatewords:15 }}
+                </p>
+                <a href="{% url 'detail_produit' produit.pk %}" class="btn btn-outline-primary btn-sm rounded-pill fw-bold mt-2">
+                    Voir détails
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+    <div class="alert alert-info">
+        Aucun produit pour le moment.
+    </div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,81 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Ma Boutique{% endblock %}</title>
+    
+    <!-- CSS Bootstrap -->
+    <link href="{% static 'boutique/css/bootstrap.min.css' %}" rel="stylesheet">
+    
+    <!-- CSS Personnalisé -->
+    <style>
+        .dropdown-hover:hover .dropdown-menu {
+            display: block;
+            margin-top: 0;
+        }
+        .custom-dropdown-menu {
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.15);
+            min-width: 200px;
+            padding: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barre de Navigation -->
+    <nav class="navbar navbar-dark bg-dark px-4">
+        <a class="navbar-brand" href="{% url 'liste' %}">Salma Tech</a>
+
+        <!-- Barre de recherche -->
+        <form class="d-flex mx-auto" action="{% url 'liste' %}" method="GET" style="max-width: 400px; width: 100%;">
+            <input class="form-control me-2" type="search" name="q" placeholder="Rechercher un produit..." value="{{ query|default:'' }}">
+            <button class="btn btn-outline-light" type="submit">🔍</button>
+        </form>
+
+        <div class="d-flex align-items-center">
+            <!-- Bouton Ajouter Produit -->
+            <a class="btn btn-outline-light me-2" href="{% url 'ajouter_produit' %}">+ajouter_produit</a>
+
+            <!-- Menu Déroulant Style Jumia -->
+            <div class="dropdown dropdown-hover me-2 position-relative">
+                <button class="btn btn-outline-light dropdown-toggle border-0" type="button">
+                    Se connecter
+                </button>
+                
+                <ul class="dropdown-menu dropdown-menu-end custom-dropdown-menu">
+                    <li class="p-2 text-center">
+                        <a class="btn w-100 fw-bold text-white" style="background-color: #f68b1e;" href="{% url 'connexion' %}">SE CONNECTER</a>
+                    </li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item py-2" href="{% url 'connexion' %}">Votre compte</a></li>
+                    <li><a class="dropdown-item py-2" href="#">Vos commandes</a></li>
+                    <li><a class="dropdown-item py-2" href="#">Favoris</a></li>
+                </ul>
+            </div>
+
+            <!-- Bouton Panier -->
+            <a href="{% url 'panier' %}" class="btn btn-warning position-relative">
+                Panier
+                {% if request.session.panier %}
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                        {{ request.session.panier|length }}
+                    </span>
+                {% endif %}
+            </a>
+        </div>
+    </nav>
+
+    <!-- Contenu Principal des Pages -->
+    <div class="container mt-4">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <!-- JS Bootstrap -->
+    <script src="{% static 'boutique/js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>

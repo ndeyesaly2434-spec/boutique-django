@@ -1,0 +1,77 @@
+{% extends 'boutique/base.html' %}
+
+{% block title %}Connexion - Salma Business{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-center my-5">
+    <div class="text-center" style="max-width: 420px; width: 100%;">
+        
+        <!-- Logo Étoile Red / Marque -->
+        <div class="mb-3">
+            <div class="bg-danger text-white rounded-circle d-inline-flex align-items-center justify-content-center shadow-sm" style="width: 60px; height: 60px;">
+                <span class="fs-2">★</span>
+            </div>
+        </div>
+
+        <!-- Titre & Sous-titre -->
+        <h4 class="fw-bold mb-2">Bienvenue chez Salma Business</h4>
+        <p class="text-muted small mb-4">
+            Utilisez votre e-mail ou votre téléphone pour vous connecter<br>ou créer un compte.
+        </p>
+
+        <!-- Message d'erreur Django -->
+        {% if form.errors %}
+            <div class="alert alert-danger py-2 small">
+                Identifiant ou mot de passe incorrect.
+            </div>
+        {% endif %}
+
+        <!-- Formulaire -->
+        <form method="POST">
+            {% csrf_token %}
+            
+            <!-- Champ Floating Label style Jumia -->
+            <div class="form-floating mb-4">
+                <input type="text" name="username" class="form-control border-danger" id="floatingInput" placeholder="Adresse email ou numéro de téléphone*" required>
+                <label for="floatingInput" class="text-danger small">Adresse email ou numéro de téléphone*</label>
+            </div>
+
+            <!-- Mot de passe -->
+            <div class="form-floating mb-4">
+                <input type="password" name="password" class="form-control" id="floatingPassword" placeholder="Mot de passe*" required>
+                <label for="floatingPassword" class="text-muted small">Mot de passe*</label>
+            </div>
+
+            <!-- Bouton Continuer -->
+            <button type="submit" class="btn w-100 text-white fw-bold py-2 mb-4" style="background-color: #f68b1e; border: none; border-radius: 6px;">
+                Continuer
+            </button>
+        </form>
+
+        <!-- Séparateur -->
+        <div class="position-relative mb-4">
+            <hr class="text-muted">
+            <span class="position-absolute top-50 start-50 translate-middle bg-body px-3 text-muted small">
+                Ou connectez-vous avec
+            </span>
+        </div>
+
+        <!-- Boutons Réseaux Sociaux -->
+        <div class="d-flex justify-content-center gap-3 mb-4">
+            <a href="#" class="btn btn-light rounded-circle shadow-sm d-flex align-items-center justify-content-center" style="width: 45px; height: 45px; background: #1877f2; color: white;">
+                <b>f</b>
+            </a>
+            <a href="#" class="btn btn-light rounded-circle shadow-sm d-flex align-items-center justify-content-center border" style="width: 45px; height: 45px; color: #ea4335;">
+                <b>G</b>
+            </a>
+        </div>
+
+        <!-- Conditions d'utilisation -->
+        <p class="text-muted small" style="font-size: 0.75rem;">
+            En continuant, vous acceptez les conditions d'utilisation de Salma Business<br>
+            <a href="#" class="text-danger text-decoration-none">Termes et conditions</a>
+        </p>
+
+    </div>
+</div>
+{% endblock %}
